@@ -1,0 +1,5 @@
+[
+  { "name": "Groq", "base_url": "https://api.groq.com/openai/v1", "model": "llama-3.3-70b-versatile", "tier": "free", "apiKey": "WSTAW_KLUCZ" },
+  { "name": "Google AI Studio", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "model": "gemini-2.5-flash", "tier": "free", "apiKey": "WSTAW_KLUCZ" },
+  { "name": "Anthropic", "base_url": "https://api.anthropic.com/v1", "model": "claude-haiku-5-5", "tier": "paid", "apiKey": "WSTAW_KLUCZ" }
+]

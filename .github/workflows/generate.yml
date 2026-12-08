@@ -1,0 +1,39 @@
+name: Generuj ofertę
+
+on:
+  workflow_dispatch:
+    inputs:
+      listing_id:
+        description: "ID ogłoszenia z Supabase"
+        required: true
+
+concurrency:
+  group: generate-${{ inputs.listing_id }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+      - run: npm ci
+      # ubuntu-latest ma już Google Chrome, więc nie pobieramy przeglądarki Playwright (szybszy start)
+      - name: Generuj
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PANEL_URL: ${{ vars.PANEL_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npm start -- "${{ inputs.listing_id }}"
